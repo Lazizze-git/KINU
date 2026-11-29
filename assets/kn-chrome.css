@@ -2165,5 +2165,11 @@ cart-drawer-component .theme-drawer__header {
   flex-shrink: 0;
 }
 .cart-drawer__items .cart-items__media-container {
-  aspect-ratio: 4 / 5 !important;
+  aspect-ratio: auto !important;
+}
+
+.cart-drawer__items .cart-items__media-image {
+  aspect-ratio: auto !important;
+  height: auto;
+  object-fit: contain;
 }
