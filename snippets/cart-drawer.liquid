@@ -131,8 +131,8 @@
               >
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
+                  {% render 'kn-cart-upsell' %}
                 </scroll-hint>
-                {% render 'kn-cart-upsell' %}
                 <div class="cart-drawer__summary">
                   {% render 'cart-summary', section_id: 'cart-drawer-section' %}
                 </div>
