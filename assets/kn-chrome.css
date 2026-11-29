@@ -2125,3 +2125,29 @@ details[open] > summary .cart-totals__icon .horizontal {
   line-height: 1;
   letter-spacing: 0;
 }
+.kn-upsell .kn-upsell__list {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.kn-upsell .kn-upsell__form {
+  grid-template-columns: 44px 1fr auto;
+  padding: 8px 12px;
+  gap: 12px;
+}
+
+.kn-upsell .kn-upsell__name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kn-upsell .kn-upsell__price {
+  white-space: nowrap;
+}
+
+.kn-upsell .kn-upsell__size {
+  width: auto;
+  min-width: 72px;
+  margin-top: 4px;
+}
