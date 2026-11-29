@@ -1533,6 +1533,17 @@
         "default": 90
       },
       {
+        "type": "product",
+        "id": "kn_cart_upsell_1",
+        "label": "Accessoire du panier 1",
+        "info": "Proposé en un clic sous les articles du tiroir du panier."
+      },
+      {
+        "type": "product",
+        "id": "kn_cart_upsell_2",
+        "label": "Accessoire du panier 2"
+      },
+      {
         "type": "header",
         "content": "t:content.cart_features"
       },
