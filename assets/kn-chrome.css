@@ -2017,3 +2017,37 @@ details[open] > summary .cart-totals__icon .horizontal {
   color: var(--color-background);
   background: var(--kn-ink);
 }
+.kn-upsell__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kn-space-xs);
+}
+
+.kn-upsell__item product-form-component {
+  display: block;
+  height: 100%;
+}
+
+.kn-upsell__form {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  gap: var(--kn-space-xs);
+}
+
+.kn-upsell__thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.kn-upsell__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kn-upsell__size,
+.kn-upsell__btn,
+.kn-upsell__atc {
+  width: 100%;
+}
