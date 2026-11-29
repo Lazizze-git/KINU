@@ -2073,3 +2073,55 @@ details[open] > summary .cart-totals__icon .horizontal {
   align-self: start;
   gap: var(--kn-space-2xs, 4px);
 }
+.kn-upsell .kn-upsell__list {
+  align-items: start;
+}
+
+.kn-upsell .kn-upsell__form {
+  grid-template-columns: 44px 1fr auto;
+  grid-template-rows: auto;
+  align-items: center;
+  height: auto;
+  gap: var(--kn-space-xs);
+}
+
+.kn-upsell .kn-upsell__thumb {
+  width: 44px;
+}
+
+.kn-upsell .kn-upsell__name {
+  font-size: var(--kn-fs-sm);
+  line-height: 1.25;
+}
+
+.kn-upsell .kn-upsell__price {
+  font-size: var(--kn-fs-sm);
+}
+
+.kn-upsell .kn-upsell__size {
+  width: 100%;
+  font-size: var(--kn-fs-sm);
+  padding: 2px 4px;
+}
+
+.kn-upsell .kn-upsell__atc {
+  width: auto;
+}
+
+.kn-upsell .kn-upsell__btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kn-upsell .kn-upsell__btn::before {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0;
+}
