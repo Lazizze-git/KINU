@@ -1934,3 +1934,86 @@ summary.kn-nav__level1:hover {
 details[open] > summary .cart-totals__icon .horizontal {
   transform: rotate(90deg);
 }
+.kn-upsell {
+  padding: var(--kn-space-md) var(--theme-drawer-padding, var(--kn-space-md));
+  border-top: 1px solid var(--kn-line);
+}
+
+.kn-upsell__title {
+  margin: 0 0 var(--kn-space-sm);
+}
+
+.kn-upsell__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kn-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kn-upsell__form {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--kn-space-sm);
+  padding: var(--kn-space-xs);
+  border: 1px solid var(--kn-line);
+}
+
+.kn-upsell__thumb,
+.kn-upsell__img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+
+.kn-upsell__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kn-space-3xs);
+  min-width: 0;
+}
+
+.kn-upsell__name,
+.kn-upsell__price,
+.kn-upsell__size {
+  font-family: var(--kn-font-ui);
+  font-size: var(--kn-fs-sm);
+}
+
+.kn-upsell__name {
+  color: var(--kn-ink);
+  text-decoration: none;
+}
+
+.kn-upsell__price {
+  color: var(--kn-grey);
+}
+
+.kn-upsell__size {
+  max-width: 100%;
+  padding: var(--kn-space-3xs) var(--kn-space-2xs);
+  color: var(--kn-ink);
+  background: transparent;
+  border: 1px solid var(--kn-line);
+}
+
+.kn-upsell__btn {
+  padding: var(--kn-space-2xs) var(--kn-space-sm);
+  font-family: var(--kn-font-ui);
+  font-size: var(--kn-fs-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kn-ink);
+  background: transparent;
+  border: 1px solid var(--kn-ink);
+  cursor: pointer;
+}
+
+.kn-upsell__btn:hover {
+  color: var(--color-background);
+  background: var(--kn-ink);
+}
