@@ -2156,3 +2156,11 @@ cart-drawer-component .theme-drawer__header {
   height: auto !important;
   padding-block: 12px !important;
 }
+.cart-drawer__content > .cart-drawer__items {
+  flex-shrink: 0;
+  overflow-y: visible;
+}
+
+.cart-drawer__content > .kn-upsell {
+  flex-shrink: 0;
+}
