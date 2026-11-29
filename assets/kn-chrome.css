@@ -2051,3 +2051,25 @@ details[open] > summary .cart-totals__icon .horizontal {
 .kn-upsell__atc {
   width: 100%;
 }
+.kn-upsell .kn-upsell__thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.kn-upsell .kn-upsell__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kn-upsell .kn-upsell__meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: start;
+  gap: var(--kn-space-2xs, 4px);
+}
