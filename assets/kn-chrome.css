@@ -2170,3 +2170,11 @@ cart-drawer-component .theme-drawer__header {
   padding-inline: 0;
   margin-top: var(--kn-space-lg);
 }
+
+#cart-drawer .cart-drawer__summary {
+  position: static !important;
+}
+
+#cart-drawer .cart-drawer__items {
+  overflow: visible !important;
+}
