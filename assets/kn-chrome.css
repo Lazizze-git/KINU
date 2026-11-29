@@ -2151,3 +2151,26 @@ details[open] > summary .cart-totals__icon .horizontal {
   min-width: 72px;
   margin-top: 4px;
 }
+cart-drawer-component .theme-drawer__header {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-block: 12px !important;
+}
+
+cart-drawer-component .theme-drawer__close-button {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+cart-drawer-component .theme-drawer__close-button .svg-wrapper {
+  width: 18px;
+  height: 18px;
+}
+
+cart-drawer-component .theme-drawer__title {
+  margin: 0;
+  line-height: 1.2;
+}
