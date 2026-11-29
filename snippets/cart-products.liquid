@@ -141,7 +141,7 @@
           </thead>
 
           <tbody role="rowgroup">
-            {% for item in cart.items %}
+            {% for item in cart.items reversed %}
               <tr
                 id="CartItem-{{ item.key }}"
                 role="row"
