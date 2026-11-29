@@ -68,6 +68,8 @@
     "cart_type": "drawer",
     "cart_price_font": "subheading",
     "auto_open_cart_drawer": true,
+    "kn_cart_upsell_1": "chaussettes-kinu",
+    "kn_cart_upsell_2": "tote-bag-ki-nu",
     "show_cart_note": false,
     "show_add_discount_code": true,
     "drawer_background_color": "{{ settings.color_palette.background }}",
