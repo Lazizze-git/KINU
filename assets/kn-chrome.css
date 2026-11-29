@@ -2156,8 +2156,6 @@ cart-drawer-component .theme-drawer__header {
   height: auto !important;
   padding-block: 12px !important;
 }
-
-}
 .cart-drawer__items .cart-items__media-container {
   aspect-ratio: auto !important;
 }
@@ -2166,4 +2164,9 @@ cart-drawer-component .theme-drawer__header {
   aspect-ratio: auto !important;
   height: auto;
   object-fit: contain;
+}
+
+.cart-drawer__items .kn-upsell {
+  padding-inline: 0;
+  margin-top: var(--kn-space-lg);
 }
