@@ -1,0 +1,104 @@
+{%- capture kn_cards -%}
+  {%- for kn_i in (1..2) -%}
+    {%- liquid
+      if kn_i == 1
+        assign kn_p = settings.kn_cart_upsell_1
+      else
+        assign kn_p = settings.kn_cart_upsell_2
+      endif
+      assign kn_in_cart = false
+      if kn_p != blank
+        for kn_item in cart.items
+          if kn_item.product_id == kn_p.id
+            assign kn_in_cart = true
+          endif
+        endfor
+      endif
+    -%}
+    {%- if kn_p != blank and kn_p.available and kn_in_cart == false -%}
+      {%- liquid
+        assign kn_first = kn_p.selected_or_first_available_variant
+        assign kn_alt = kn_p.featured_image.alt | default: kn_p.title
+        assign kn_multi = false
+        if kn_p.variants.size > 1
+          assign kn_multi = true
+        endif
+      -%}
+      <li class="kn-upsell__item">
+        <product-form-component
+          data-section-id="cart-drawer-section"
+          data-product-id="{{ kn_p.id }}"
+          data-product-url="{{ kn_p.url }}"
+          data-quantity-default="1"
+          on:submit="/handleSubmit"
+        >
+          <div class="kn-visually-hidden" aria-live="assertive" aria-atomic="true" ref="liveRegion"></div>
+          {%- form 'product', kn_p, id: 'KnUpsellForm', class: 'kn-upsell__form', data-type: 'add-to-cart-form' -%}
+            <a class="kn-upsell__thumb" href="{{ kn_p.url }}" tabindex="-1" aria-hidden="true">
+              {%- if kn_p.featured_image -%}
+                {{ kn_p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '56px', class: 'kn-upsell__img', alt: kn_alt }}
+              {%- endif -%}
+            </a>
+
+            <div class="kn-upsell__meta">
+              <a class="kn-upsell__name" href="{{ kn_p.url }}">{{ kn_p.title }}</a>
+              <span class="kn-upsell__price">{{ kn_first.price | money_with_currency }}</span>
+              {%- if kn_multi -%}
+                <select name="id" class="kn-upsell__size" ref="variantId" aria-label="{{ kn_p.title | escape }}">
+                  {%- for kn_v in kn_p.variants -%}
+                    {%- assign kn_vlabel = '' -%}
+                    {%- for kn_o in kn_p.options_with_values -%}
+                      {%- if kn_o.values.size > 1 -%}
+                        {%- assign kn_idx = forloop.index0 -%}
+                        {%- assign kn_part = kn_v.options[kn_idx] -%}
+                        {%- if kn_vlabel == '' -%}
+                          {%- assign kn_vlabel = kn_part -%}
+                        {%- else -%}
+                          {%- assign kn_vlabel = kn_vlabel | append: ' / ' | append: kn_part -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    <option
+                      value="{{ kn_v.id }}"
+                      {% if kn_v.id == kn_first.id %}selected{% endif %}
+                      {% unless kn_v.available %}disabled{% endunless %}
+                    >{{ kn_vlabel }}</option>
+                  {%- endfor -%}
+                </select>
+              {%- else -%}
+                <input type="hidden" name="id" ref="variantId" value="{{ kn_first.id }}">
+              {%- endif -%}
+              <input type="hidden" name="quantity" value="1">
+            </div>
+
+            <add-to-cart-component
+              class="kn-upsell__atc"
+              data-add-to-cart-animation="false"
+              ref="addToCartButtonContainer"
+            >
+              <button
+                type="submit"
+                name="add"
+                class="kn-upsell__btn"
+                ref="addToCartButton"
+                on:click="/handleClick"
+              >{{ 'actions.add' | t }}</button>
+            </add-to-cart-component>
+
+            <span class="hidden" ref="addToCartTextError">
+              <span aria-hidden="true">!</span>
+            </span>
+          {%- endform -%}
+        </product-form-component>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign kn_cards = kn_cards | strip -%}
+
+{%- if kn_cards != blank -%}
+  <section class="kn-upsell">
+    <h3 class="kn-label kn-upsell__title">{{ 'content.kn_cart_upsell_heading' | t }}</h3>
+    <ul class="kn-upsell__list" role="list">{{ kn_cards }}</ul>
+  </section>
+{%- endif -%}
