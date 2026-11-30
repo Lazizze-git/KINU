@@ -34,7 +34,14 @@
         if kn_is_swatch
           assign kn_style = 'swatch'
         endif
-      -%}
+        assign kn_opt_name = kn_option.name | downcase
+        assign kn_blank_size = false
+        if product.selected_variant == blank
+          if kn_opt_name contains 'taille' or kn_opt_name contains 'size'
+            assign kn_blank_size = true
+    endif
+  endif
+-%}
 
       {%- if kn_option.values.size == 1 -%}
         <div
@@ -54,7 +61,7 @@
         >
           <legend class="kn-opt__legend">
             <span class="kn-label kn-opt__name">{{ kn_option.name }}</span>
-            <span class="kn-opt__value" data-kn-option-value>{{ kn_option.selected_value }}</span>
+            <span class="kn-opt__value" data-kn-option-value>{% unless kn_blank_size %}{{ kn_option.selected_value }}{% endunless %}</span>
             {%- unless kn_guide_done -%}
               {%- assign kn_opt_lower = kn_option.name | downcase -%}
               {%- if kn_opt_lower contains 'taille' or kn_opt_lower contains 'size' -%}
@@ -94,7 +101,7 @@
                   value="{{ kn_value.name | escape }}"
                   data-kn-option-input
                   data-kn-option-index="{{ kn_index }}"
-                  {% if kn_value.selected %}
+                  {% if kn_value.selected and kn_blank_size == false %}
                     checked
                   {% endif %}
                 >
