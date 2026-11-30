@@ -388,7 +388,8 @@ var DESKTOP_QUERY = '(min-width: 768px)';
       soldOut: root.dataset.knLabelSoldOut || '',
       unavailable: root.dataset.knLabelUnavailable || '',
       inStock: root.dataset.knLabelInStock || '',
-      selected: root.dataset.knLabelSelected || ''
+      selected: root.dataset.knLabelSelected || '',
+      choose: root.dataset.knLabelChoose || ''
     };
 
     /** @returns {(string|null)[]} */
@@ -526,8 +527,23 @@ var DESKTOP_QUERY = '(min-width: 768px)';
     function update(announce) {
       var choice = selection();
       var variant = exact(choice);
+      var missing = choice.some(function (value) {
+        return value === null;
+      });
       var canAdd = Boolean(variant && variant.available);
-      var label = variant ? (variant.available ? text.add : text.soldOut) : text.unavailable;
+      var label = variant
+        ? variant.available
+          ? text.add
+          : text.soldOut
+        : missing && text.choose
+          ? text.choose
+          : text.unavailable;
+      var inStock = canAdd;
+      if (!variant && missing) {
+        inStock = variants.some(function (candidate) {
+          return candidate.available && fits(candidate, choice);
+        });
+      }
 
       refreshOptionStates(choice);
 
@@ -541,8 +557,14 @@ var DESKTOP_QUERY = '(min-width: 768px)';
         node.textContent = label;
       });
 
-      if (availability) availability.textContent = canAdd ? text.inStock : label;
-      if (availabilityDot) availabilityDot.setAttribute('data-kn-in-stock', canAdd ? 'true' : 'false');
+            if (availability) {
+        availability.textContent = inStock ? text.inStock : !variant && missing ? text.soldOut : label;
+      }
+      if (availabilityDot) availabilityDot.setAttribute('data-kn-in-stock', inStock ? 'true' : 'false');
+
+      if (!variant && gallery && gallery.colourIndex >= 0 && choice[gallery.colourIndex]) {
+        gallery.setColour(choice[gallery.colourIndex]);
+      }
 
       if (variant) {
         prices.forEach(function (node) {
