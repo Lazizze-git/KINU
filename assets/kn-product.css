@@ -1433,7 +1433,8 @@ body:has(.kn-sticky.is-visible) .kn-footer {
 }
 
 .kn-pdp__app .jdgm-prev-badge {
-  display: inline-flex;
+  display: inline-flex !important;
+  width: fit-content !important;
   align-items: center;
   padding: 2px 6px;
   margin-inline-start: -6px;
