@@ -88,6 +88,24 @@
   endif
 -%}
 
+{%- liquid
+  assign kn_needs_choice = false
+  if kn_product.selected_variant == blank
+    for kn_option in kn_product.options_with_values
+      assign kn_oname = kn_option.name | downcase
+      if kn_option.values.size > 1
+        if kn_oname contains 'taille' or kn_oname contains 'size'
+          assign kn_needs_choice = true
+        endif
+      endif
+    endfor
+  endif
+  if kn_needs_choice
+    assign kn_can_add = false
+    assign kn_btn_label = 'kinu.product.choose_size' | t
+  endif
+-%}
+
 <section
   id="KnProduct-{{ section.id }}"
   class="kn-pdp"
@@ -100,6 +118,7 @@
   data-kn-label-unavailable="{{ kn_s.label_unavailable | escape }}"
   data-kn-label-in-stock="{{ kn_label_in_stock | escape }}"
   data-kn-label-selected="{{ kn_s.label_selected | escape }}"
+  data-kn-label-choose="{{ 'kinu.product.choose_size' | t | escape }}"
   data-kn-money-format="{{ kn_money_format | strip_html | escape }}"
   {{ section.shopify_attributes }}
 >
