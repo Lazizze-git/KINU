@@ -1451,4 +1451,5 @@ body:has(.kn-sticky.is-visible) .kn-footer {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  margin-inline-start: 8px;
 }
