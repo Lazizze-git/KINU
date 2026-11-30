@@ -60,7 +60,8 @@
       "origin": "L’origine",
       "size_guide": "Guide des tailles",
       "close": "Fermer",
-      "reviews": "Avis clients"
+      "reviews": "Avis clients",
+      "choose_size": "Choisir une taille"
     },
     "card": {
       "from": "Dès"
