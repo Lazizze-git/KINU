@@ -20,6 +20,7 @@
         assign kn_first = kn_p.selected_or_first_available_variant
         assign kn_alt = kn_p.featured_image.alt | default: kn_p.title
         assign kn_multi = false
+        assign kn_form_id = 'KnUpsellForm-' | append: kn_p.id
         if kn_p.variants.size > 1
           assign kn_multi = true
         endif
@@ -33,10 +34,10 @@
           on:submit="/handleSubmit"
         >
           <div class="kn-visually-hidden" aria-live="assertive" aria-atomic="true" ref="liveRegion"></div>
-          {%- form 'product', kn_p, id: 'KnUpsellForm', class: 'kn-upsell__form', data-type: 'add-to-cart-form' -%}
+          {%- form 'product', kn_p, id: kn_form_id, class: 'kn-upsell__form', data-type: 'add-to-cart-form' -%}
             <a class="kn-upsell__thumb" href="{{ kn_p.url }}" tabindex="-1" aria-hidden="true">
               {%- if kn_p.featured_image -%}
-                {{ kn_p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '56px', class: 'kn-upsell__img', alt: kn_alt }}
+                {{ kn_p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '44px', class: 'kn-upsell__img', alt: kn_alt }}
               {%- endif -%}
             </a>
 
