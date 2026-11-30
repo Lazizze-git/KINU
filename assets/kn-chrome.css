@@ -1934,8 +1934,15 @@ summary.kn-nav__level1:hover {
 details[open] > summary .cart-totals__icon .horizontal {
   transform: rotate(90deg);
 }
+/* ==========================================================================
+   Accessoires du tiroir du panier (upsell)
+   Un accessoire par ligne : vignette, nom, prix, bouton +.
+   Les deux produits se choisissent dans Paramètres du thème, Panier.
+   ========================================================================== */
+
 .kn-upsell {
-  padding: var(--kn-space-md) var(--theme-drawer-padding, var(--kn-space-md));
+  margin-top: var(--kn-space-lg);
+  padding: var(--kn-space-md) 0;
   border-top: 1px solid var(--kn-line);
 }
 
@@ -1943,118 +1950,27 @@ details[open] > summary .cart-totals__icon .horizontal {
   margin: 0 0 var(--kn-space-sm);
 }
 
-.kn-upsell__list {
+.kn-upsell .kn-upsell__list {
   display: flex;
   flex-direction: column;
-  gap: var(--kn-space-xs);
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.kn-upsell__form {
+.kn-upsell .kn-upsell__form {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--kn-space-sm);
-  padding: var(--kn-space-xs);
+  gap: 12px;
+  padding: 8px 12px;
   border: 1px solid var(--kn-line);
 }
 
-.kn-upsell__thumb,
-.kn-upsell__img {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-}
-
-.kn-upsell__meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--kn-space-3xs);
-  min-width: 0;
-}
-
-.kn-upsell__name,
-.kn-upsell__price,
-.kn-upsell__size {
-  font-family: var(--kn-font-ui);
-  font-size: var(--kn-fs-sm);
-}
-
-.kn-upsell__name {
-  color: var(--kn-ink);
-  text-decoration: none;
-}
-
-.kn-upsell__price {
-  color: var(--kn-grey);
-}
-
-.kn-upsell__size {
-  max-width: 100%;
-  padding: var(--kn-space-3xs) var(--kn-space-2xs);
-  color: var(--kn-ink);
-  background: transparent;
-  border: 1px solid var(--kn-line);
-}
-
-.kn-upsell__btn {
-  padding: var(--kn-space-2xs) var(--kn-space-sm);
-  font-family: var(--kn-font-ui);
-  font-size: var(--kn-fs-label);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--kn-ink);
-  background: transparent;
-  border: 1px solid var(--kn-ink);
-  cursor: pointer;
-}
-
-.kn-upsell__btn:hover {
-  color: var(--color-background);
-  background: var(--kn-ink);
-}
-.kn-upsell__list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--kn-space-xs);
-}
-
-.kn-upsell__item product-form-component {
-  display: block;
-  height: 100%;
-}
-
-.kn-upsell__form {
-  grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr auto;
-  height: 100%;
-  gap: var(--kn-space-xs);
-}
-
-.kn-upsell__thumb {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-}
-
-.kn-upsell__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.kn-upsell__size,
-.kn-upsell__btn,
-.kn-upsell__atc {
-  width: 100%;
-}
 .kn-upsell .kn-upsell__thumb {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 44px;
   aspect-ratio: 1 / 1;
   overflow: hidden;
 }
@@ -2071,91 +1987,86 @@ details[open] > summary .cart-totals__icon .horizontal {
   flex-direction: column;
   justify-content: flex-start;
   align-self: start;
-  gap: var(--kn-space-2xs, 4px);
-}
-.kn-upsell .kn-upsell__list {
-  align-items: start;
+  gap: var(--kn-space-3xs);
+  min-width: 0;
 }
 
-.kn-upsell .kn-upsell__form {
-  grid-template-columns: 44px 1fr auto;
-  grid-template-rows: auto;
-  align-items: center;
-  height: auto;
-  gap: var(--kn-space-xs);
-}
-
-.kn-upsell .kn-upsell__thumb {
-  width: 44px;
-}
-
-.kn-upsell .kn-upsell__name {
-  font-size: var(--kn-fs-sm);
-  line-height: 1.25;
-}
-
-.kn-upsell .kn-upsell__price {
-  font-size: var(--kn-fs-sm);
-}
-
+.kn-upsell .kn-upsell__name,
+.kn-upsell .kn-upsell__price,
 .kn-upsell .kn-upsell__size {
-  width: 100%;
+  font-family: var(--kn-font-ui);
   font-size: var(--kn-fs-sm);
-  padding: 2px 4px;
-}
-
-.kn-upsell .kn-upsell__atc {
-  width: auto;
-}
-
-.kn-upsell .kn-upsell__btn {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  font-size: 0;
-  letter-spacing: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.kn-upsell .kn-upsell__btn::before {
-  content: "+";
-  font-size: 20px;
-  line-height: 1;
-  letter-spacing: 0;
-}
-.kn-upsell .kn-upsell__list {
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-.kn-upsell .kn-upsell__form {
-  grid-template-columns: 44px 1fr auto;
-  padding: 8px 12px;
-  gap: 12px;
 }
 
 .kn-upsell .kn-upsell__name {
-  white-space: nowrap;
   overflow: hidden;
+  color: var(--kn-ink);
+  line-height: 1.25;
+  text-decoration: none;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .kn-upsell .kn-upsell__price {
+  color: var(--kn-grey);
   white-space: nowrap;
 }
 
 .kn-upsell .kn-upsell__size {
   width: auto;
   min-width: 72px;
+  max-width: 100%;
   margin-top: 4px;
+  padding: 2px 4px;
+  color: var(--kn-ink);
+  background: transparent;
+  border: 1px solid var(--kn-line);
 }
-cart-drawer-component .theme-drawer__header {
-  min-height: 0 !important;
-  height: auto !important;
-  padding-block: 12px !important;
+
+.kn-upsell .kn-upsell__atc {
+  width: auto;
 }
+
+/* Bouton carré avec un +, le texte du bouton reste lu par les lecteurs d'écran. */
+.kn-upsell .kn-upsell__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0;
+  letter-spacing: 0;
+  color: var(--kn-ink);
+  background: transparent;
+  border: 1px solid var(--kn-ink);
+  cursor: pointer;
+}
+
+.kn-upsell .kn-upsell__btn::before {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+}
+
+.kn-upsell .kn-upsell__btn:hover {
+  color: var(--color-background);
+  background: var(--kn-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Tiroir du panier : réglages complémentaires
+   -------------------------------------------------------------------------- */
+
+/* Barre du haut moins haute (bureau seulement). */
+@media (min-width: 750px) {
+  #cart-drawer .theme-drawer__header {
+    min-height: 0;
+    padding-block: 12px;
+  }
+}
+
+/* La photo du produit garde ses proportions, au lieu d'un carré qui la coupe. */
 .cart-drawer__items .cart-items__media-container {
   aspect-ratio: auto !important;
 }
@@ -2166,11 +2077,9 @@ cart-drawer-component .theme-drawer__header {
   object-fit: contain;
 }
 
-.cart-drawer__items .kn-upsell {
-  padding-inline: 0;
-  margin-top: var(--kn-space-lg);
-}
-
+/* Un seul défilement pour tout le tiroir, identique en français et en anglais.
+   Le thème bascule seul le total en mode collant selon la hauteur de son texte,
+   ce qui donnait deux comportements différents selon la langue. */
 #cart-drawer .cart-drawer__summary {
   position: static !important;
 }
