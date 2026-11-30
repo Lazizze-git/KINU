@@ -60,7 +60,8 @@
       "origin": "The origin",
       "size_guide": "Size guide",
       "close": "Close",
-      "reviews": "Customer reviews"
+      "reviews": "Customer reviews",
+      "choose_size": "Select a size"
     },
     "card": {
       "from": "From"
