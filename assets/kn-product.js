@@ -550,8 +550,14 @@ var DESKTOP_QUERY = '(min-width: 768px)';
       current = variant;
       refreshTotal();
       idInput.value = variant ? String(variant.id) : '';
+      var needsChoice = !variant && missing && Boolean(text.choose);
       buttons.forEach(function (button) {
-        button.disabled = !canAdd;
+        var inBar = Boolean(button.closest('[data-kn-sticky]'));
+        button.disabled = !canAdd && !(needsChoice && inBar);
+        if (inBar) {
+          if (needsChoice) button.setAttribute('data-kn-choose', '');
+          else button.removeAttribute('data-kn-choose');
+        }
       });
       labels.forEach(function (node) {
         node.textContent = label;
@@ -589,6 +595,21 @@ var DESKTOP_QUERY = '(min-width: 768px)';
         live.textContent = name + ' ' + text.selected + ' — ' + (variant ? variant.price + ' — ' : '') + label;
       }
     }
+
+    buttons.forEach(function (button) {
+      if (!button.closest('[data-kn-sticky]')) return;
+      button.addEventListener('click', function (event) {
+        if (!button.hasAttribute('data-kn-choose')) return;
+        event.preventDefault();
+        var choice = selection();
+        for (var i = 0; i < groups.length; i += 1) {
+          if (choice[i] === null) {
+            groups[i].scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
+            break;
+          }
+        }
+      });
+    });
 
     root.addEventListener('change', function (event) {
       var target = event.target;
