@@ -2087,3 +2087,34 @@ details[open] > summary .cart-totals__icon .horizontal {
 #cart-drawer .cart-drawer__items {
   overflow: visible !important;
 }
+
+/* Page "Vos témoignages" : couleurs KINŪ sur les modules Judge.me */
+:is(.jdgm-reviews-grid-widget, .jdgm-reviews-grid-widget *)[style*='--jm-reviews-grid-widget'] {
+  --jm-reviews-grid-widget-overlay-and-background-color: #1e4d3b !important;
+  --jm-reviews-grid-widget-star-and-reviewer-name-color: #f7f5f0 !important;
+  --jm-reviews-grid-widget-content-color: #f7f5f0 !important;
+  --jm-reviews-grid-widget-header-text-color: #1e4d3b !important;
+  --jm-reviews-grid-widget-text-color: #1e4d3b !important;
+}
+
+.jdgm-reviews-grid-widget .jdgm-review-card__details:not(.jdgm-review-card__details--media) {
+  background-color: #1e4d3b !important;
+}
+
+.jdgm-all-reviews-text {
+  --jdgm-primary-color: #1e4d3b;
+  --jdgm-star-color: #1e4d3b;
+  --jdgm-secondary-color: rgba(30, 77, 59, 0.1);
+  color: #1e4d3b;
+}
+
+.jdgm-all-reviews-text .jdgm-all-reviews-rating__score,
+.jdgm-all-reviews-text .jdgm-star,
+.jdgm-all-reviews-text .jdgm-all-reviews-text__text,
+.jdgm-all-reviews-text .jdgm-verified-by__text {
+  color: #1e4d3b !important;
+}
+
+.jdgm-all-reviews-text .jdgm-verified-by svg {
+  fill: #1e4d3b !important;
+}
