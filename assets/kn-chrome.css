@@ -2118,3 +2118,15 @@ details[open] > summary .cart-totals__icon .horizontal {
 .jdgm-all-reviews-text .jdgm-verified-by svg {
   fill: #1e4d3b !important;
 }
+
+.jdgm-widget.jdgm-reviews-grid-widget .jdgm-reviews-grid-widget {
+  padding-top: 0 !important;
+}
+
+.jdgm-all-reviews-rating::before {
+  background-color: #1e4d3b !important;
+}
+
+.jdgm-all-reviews-text .jdgm-verified-by svg path[fill='#3EB2A2'] {
+  fill: #1e4d3b !important;
+}
