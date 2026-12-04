@@ -12,7 +12,7 @@
     "hero": {
       "type": "kn-hero-video",
       "settings": {
-        "video": "shopify://files/videos/NO SUBS video.mov",
+        "video": "shopify://files/videos/1204.mov",
         "video_url": "",
         "image_alt": "Film de marque KINŪ : athlètes en mouvement, du studio à la rue",
         "title": "Le vêtement \ntechnique, \nà l’échelle du geste.",
@@ -119,6 +119,10 @@
         "collection": "nouveautes",
         "count": 8,
         "link_label": "Voir tout",
+        "quick_add_title": "",
+        "quick_add_label": "",
+        "quick_add_sold_out": "",
+        "quick_add_close": "",
         "empty_text": "Les nouveautés de la saison arrivent très bientôt.",
         "empty_link_label": "Voir tous les produits"
       }
