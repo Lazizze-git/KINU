@@ -39,6 +39,8 @@
         assign kn_colour_index = kn_seek
       elsif kn_lower contains 'color'
         assign kn_colour_index = kn_seek
+      elsif kn_lower contains 'colour'
+        assign kn_colour_index = kn_seek
       endif
     endif
     assign kn_seek = kn_seek | plus: 1
