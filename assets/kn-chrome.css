@@ -2130,3 +2130,8 @@ details[open] > summary .cart-totals__icon .horizontal {
 .jdgm-all-reviews-text .jdgm-verified-by svg path[fill='#3EB2A2'] {
   fill: #1e4d3b !important;
 }
+
+/* Barre d'annonce : bordeaux en accent */
+.kn-announce[data-kn-announce] {
+  background-color: #4d1e30;
+}
