@@ -2131,7 +2131,7 @@ details[open] > summary .cart-totals__icon .horizontal {
   fill: #1e4d3b !important;
 }
 
-/* Barre d'annonce : bordeaux en accent */
-.kn-announce[data-kn-announce] {
+/* Barre d'annonce : bordeaux en accent, accueil seulement */
+body:has(#MainContent[data-template="index"]) .kn-announce[data-kn-announce] {
   background-color: #4d1e30;
 }
