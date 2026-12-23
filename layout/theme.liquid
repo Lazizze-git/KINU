@@ -196,7 +196,7 @@
     L'attribut est lu par `custom.css`, qui bascule la surface du <main>.
   {%- endcomment -%}
   {%- liquid
-    assign kn_universes = 'fluid-motion,crossover,amplitude' | split: ','
+    assign kn_universes = 'fluid-motion,crossover,amplitude,accessoires' | split: ','
     assign kn_territory = ''
     if collection.handle != blank and kn_universes contains collection.handle
       assign kn_territory = collection.handle
