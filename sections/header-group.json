@@ -58,6 +58,14 @@
             "link": ""
           }
         },
+        "universe_accessoires": {
+          "type": "kn_universe",
+          "settings": {
+            "label": "Accessoires",
+            "overline": "Momentum",
+            "link": ""
+          }
+        },
         "universe_unisexe": {
           "type": "kn_universe",
           "settings": {
@@ -70,7 +78,8 @@
       "block_order": [
         "universe_femme",
         "universe_homme",
-        "universe_unisexe"
+        "universe_unisexe",
+        "universe_accessoires"
       ],
       "settings": {
         "wordmark": "KINŪ",
