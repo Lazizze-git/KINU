@@ -359,3 +359,19 @@
     object-position: 50% 12%;
   }
 }
+/* Femme prend la sauge de Homme, Accessoires prend le vert d'Unisexe */
+[data-kn-territory="fluid-motion"] .kn-territory-surface {
+  --kn-surface-bg: var(--kn-sage);
+  --kn-surface-muted: var(--kn-grey-deep);
+}
+
+[data-kn-territory="accessoires"] .kn-territory-surface {
+  --kn-surface-bg: var(--kn-forest);
+  --kn-surface-fg: var(--kn-ivory);
+  --kn-surface-line: var(--kn-line-invert);
+  --kn-surface-muted: var(--kn-muted-invert);
+  --kn-surface-faint: var(--kn-faint-invert);
+  --kn-surface-accent: var(--kn-ivory);
+}
+
+[data-kn-territory="accessoires"] { --kn-territory-color: var(--kn-forest); }
