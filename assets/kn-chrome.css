@@ -2138,6 +2138,6 @@ body:has(#MainContent[data-template="index"]) .kn-announce[data-kn-announce] {
 /* Menu mobile : noms des univers un cran plus petits, plus proches de Contact et FAQ */
 @media (max-width: 1023px) {
   .kn-nav__entry:not(.kn-nav__entry--service) .kn-nav__level1 {
-    font-size: var(--kn-fs-body);
+    font-size: 0.9375rem;
   }
 }
