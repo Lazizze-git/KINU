@@ -39,6 +39,15 @@
             "intro": "Des pièces mixtes taillées pour la plus grande course possible du mouvement."
           }
         },
+                "universe-accessoires": {
+          "type": "universe",
+          "settings": {
+            "collection": "accessoires",
+            "category": "Accessoires",
+            "universe_name": "Essentiels",
+            "intro": "Les essentiels qui suivent la séance, et le reste de la journée."
+          }
+        },
         "rayon-tshirts-unisexe": {
           "type": "rayon",
           "settings": {
@@ -97,6 +106,7 @@
         "universe-femme",
         "universe-homme",
         "universe-unisexe",
+        "universe-accessoires",
         "rayon-tshirts-unisexe",
         "vignette-femme-leggings",
         "vignette-femme-shorts",
